@@ -452,7 +452,7 @@ Consider a larger circuit with the same structure:
 
 This circuit has a `CNOT` depth of 6. Each `CNOT` (i.e. `cx` gate) operation takes time, and we normally want to minimize the time, as decoherence of the quantum state can introduce errors, and a longer time spent applying successive `CNOT`s can lead to more decoherence. The circuit can be improved so that `CNOT`s are applied in parallel when possible:
 
-![Circuit with improved CNOT depth](resources/Ch6_ghz_depth_6_improved.png)
+![Circuit with improved CNOT depth of 3](resources/Ch6_ghz_depth_6_improved.png)
 
 GHZ states are often used as a benchmark. In 2021, researchers using IBM processors reported a 27-qubit GHZ state with verified genuine multipartite entanglement and, separately, whole-device bipartite entanglement on a 65-qubit processor[^ibm_ghz]. In 2025, IBM researchers reported a 120-qubit GHZ state using optimized compilation, error detection and post-selection[^ibm_ghz_2]. These results illustrate the importance of both circuit design and the methods used to verify entanglement.
 
