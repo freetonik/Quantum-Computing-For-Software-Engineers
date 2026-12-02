@@ -170,7 +170,7 @@ Unlike many classical logic gates, all quantum logic gates are reversible. It me
 
 This reversibility requirement has practical consequences. If information somehow manages to escape the system during computation it means the state had been observed (e.g. by the environment into which the information had escaped), and thus the fragile quantum system had experienced decoherence and the complex amplitudes are gone; no quantum computation can be done at this point, only classical bit manipulation. Thus, the quantum computer must be completely isolated from the rest of the universe. In practice, depending on the architecture, it may require physical isolation from electromagnetic radiation, from any particles (so, a vacuum is required) and from any energy (so, a near absolute zero temperature is required).
 
-A qubit can be modeled mathematically in different ways. One way is a Bloch sphere, named after the Swiss-American theoretical Felix Bloch.
+A qubit can be modeled mathematically in different ways. One way is a Bloch sphere, named after the Swiss-American theoretical physicist Felix Bloch.
 
 {width: 50%}
 ![Bloch sphere. Credits: Wikipedia](resources/Ch3_bloch_sphere.png)
