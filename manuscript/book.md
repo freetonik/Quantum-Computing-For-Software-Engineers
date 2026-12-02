@@ -420,7 +420,7 @@ Note the measurement gates in the visualization above. They have vertical lines 
 
 Recall that these visualizations are done by Qiskit, a popular quantum SDK. Qiskit's interface is built around the idea of quantum and classical registers, which vaguely remind of CPU registers, as well as measurement keys to identify the qubits from which a particular measurement outcome was gathered. The full image shows that qubits `0`, `1` and `2` were measured into keys `meas_0`, `meas_1` and `meas_2` of a special classical register.
 
-You can also measure multiple qubits into the same classical register, and read an integer value out of the register. For example, if each of the three qubits have value `1`, and they are measured into the same classical register, then the stored value will be `111` which can be read as integer `3`.
+You can also measure multiple qubits into the same classical register, and read an integer value out of the register. For example, if each of the three qubits have value `1`, and they are measured into the same classical register, then the stored bit string will be `111`, which represents the integer `7` in binary.
 
 Since in this book we try to focus, as much as possible, on the universal concepts rather than particular designs or implementations, we are going to mostly ignore those parts and focus on qubits and gates only. The Qiskit visualizer is handy, though, so we'll continue cropping the images when necessary.
 
