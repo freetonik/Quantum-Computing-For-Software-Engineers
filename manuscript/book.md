@@ -316,7 +316,7 @@ This part is vaguely based on an illustration I had made for IQM Quantum Compute
 
 ## Chapter 6. Quantum Circuits
 
-It all starts with the user having an idea. Just like with regular computers, the task often comes down to converting a mathematical description of an algorithm into actual code. Today most likely this means writing code in Python and using some popular quantum computing SDK (software development kit) like Qiskit (see Chapter 3 for more details on various SDKs and formats).
+It all starts with the user having an idea. Just like with regular computers, the task often comes down to converting a mathematical description of an algorithm into actual code. Today most likely this means writing code in Python and using some popular quantum computing SDK (software development kit) like Qiskit (see Chapter 12 for more details on various SDKs and formats).
 
 There are different ways to express a quantum program, but as of today the user is most likely to define a quantum circuit. The definition looks slightly different depending on the platform and language, but follows the same basic structure: there are qubits and gates. An aptly named single-qubit gate is applied to a single qubit only, two-qubit gates to two, and so on. Consider this abstract code that vaguely reminds of Qiskit:
 
@@ -936,7 +936,7 @@ As you can imagine, this takes a long time. It's one of the heaviest things you 
 
 ## Chapter 12. Software ecosystems
 
-This part is an overview of existing, popular programming frameworks and libraries that allow us to define and manipulate quantum circuits, send them for execution, and retrieve and process the measurement results. The artificial syntax we've used before (e.g. code like `circuit.h(0)`) is a common structure among popular Python-based frameworks, as you are about to see.
+This chapter is an overview of existing, popular programming frameworks and libraries that allow us to define and manipulate quantum circuits, send them for execution, and retrieve and process the measurement results. The artificial syntax we've used before (e.g. code like `circuit.h(0)`) is a common structure among popular Python-based frameworks, as you are about to see.
 
 {pagebreak}
 
@@ -957,7 +957,7 @@ A mature quantum framework typically offers at least these features:
 - Execution: A unified interface to send the prepared circuit to different backends, whether they are local simulators, powerful cloud-based simulators, or real quantum hardware from various vendors.
 - Result Handling: Tools to retrieve and interpret the measurement outcomes from an experiment, typically providing counts, probabilities, and visualization tools.
 
-We will explore transpilation and routing in detail in the next section, as they are complex and critical steps in making a quantum program executable.
+As we saw in Chapter 7, transpilation and routing are complex and critical steps in making a quantum program executable.
 
 A more comprehensive framework might also offer things like:
 
@@ -974,7 +974,7 @@ Qiskit also used to include pulse-level access features, but IBM deprecated them
 
 This makes sense, but the reality on the ground today is that the vast majority of algorithm researchers, scientists, software integrators and admins of quantum computing service providers demand low-level access of some sort. Sometimes they require simple read-only data access to the current state of the calibration and some quality metrics for particular gate implementations (which can be viewed as pulse-level access because those metrics are obtained directly from the concrete numerical parameters of gates, like waveforms, durations of pulses, or even voltages); in other cases, researchers need to define custom gate implementations or brand new gates on the fly, dynamically, and control the way the execution is done. A relatively thin slice of science can be done in this area while being restricted to pure quantum circuits only.
 
-This being said, we will still use Qiskit throughout this book as a language for defining circuits and running quantum jobs. Here is an example of a Qiskit program:
+This being said, we used Qiskit throughout earlier chapters as our primary example for defining circuits and running quantum jobs. Here is an example of a Qiskit program:
 
 ```python
 # Define a circuit for 5 qubits
