@@ -321,7 +321,7 @@ It all starts with the user having an idea. Just like with regular computers, th
 
 There are different ways to express a quantum program, but as of today the user is most likely to define a quantum circuit. The definition looks slightly different depending on the platform and language, but follows the same basic structure: there are qubits and gates. An aptly named single-qubit gate is applied to a single qubit only, two-qubit gates to two, and so on. Consider this abstract code that vaguely reminds of Qiskit:
 
-```
+```python
 circuit.h(0)
 circuit.cx(0,1)
 circuit.m([0,1])
@@ -375,9 +375,9 @@ The Hadamard gate on the other hand always restores the initial state when appli
 
 The `cx` gate is a conditional flip. A naive analogy is this:
 
-```
+```python
 if (qubit_0 == 1):
-	flip(qubit_1)
+    flip(qubit_1)
 ```
 
 This analogy has an important limitation: the `cx` gate does not measure qubit 0 and then decide whether to flip qubit 1. It performs a coherent controlled operation, preserving superposition. In our example, qubit 0 starts in an equal superposition and qubit 1 starts in `0`. Applying `cx` entangles them: ideally, measuring both in the computational basis yields either `00` or `11`, each with 50% probability. A `cx` gate does not create entanglement for every possible input state.
@@ -386,7 +386,7 @@ This analogy has an important limitation: the `cx` gate does not measure qubit 0
 
 Running a circuit just once rarely makes sense. We want to see a good statistical proof, so we should run the circuits hundreds or thousands of times in a row, collect all measurement results and observe the stochastic patterns. The number of executions is usually called "shots", and quantum APIs offer an argument with that or similar name. In abstract, sending a circuit for execution may look like this:
 
-```
+```python
 results = qc.execute(shots=10000)
 ```
 
@@ -403,7 +403,7 @@ A GHZ (Greenberger-Horne-Zeilinger) state circuit is a quantum circuit used to e
 
 Let's construct a simple circuit of that kind and use it as an example in our journey down the ladder of abstraction.
 
-```
+```python
 circuit.h(0)
 circuit.cx(0, 1)
 circuit.cx(0, 2)
@@ -428,7 +428,7 @@ Since in this book we try to focus, as much as possible, on the universal concep
 
 After running 100 shots (which is a very small number) on a quantum computer that is not very well calibrated, we get a data structure from the server:
 
-```
+```python
 {'meas_3_1_2': [[1.0], [0.0], [1.0], [1.0], [0.0], [0.0], [1.0], [1.0], [1.0], [0.0], [1.0], [1.0], [0.0], [0.0], [0.0], [0.0], [0.0], [0.0], [0.0], [1.0], [0.0], [0.0], [0.0], [1.0], [0.0], [0.0], [0.0], [0.0], [1.0], [0.0], [1.0], [0.0], [1.0], [0.0], [0.0], [1.0], [0.0], [1.0], [0.0], [0.0], [1.0], [0.0], [1.0], [0.0], [0.0], [0.0], [1.0], [1.0], [1.0], [0.0], [1.0], [1.0], [0.0], [0.0], [0.0], [0.0], [0.0], [0.0], [0.0], [0.0], [0.0], [1.0], [1.0], [1.0], [1.0], [0.0], [0.0], [0.0], [1.0], [0.0], [1.0], [1.0], [0.0], [0.0], [0.0], [0.0], [0.0], [0.0], [0.0], [1.0], [1.0], [0.0], [0.0], [1.0], [1.0], [0.0], [0.0], [0.0], [0.0], [1.0], [0.0], [0.0], [0.0], [0.0], [1.0], [1.0], [0.0], [0.0], [1.0], [1.0]],
 
 'meas_3_1_1': [[1.0], [0.0], [1.0], [1.0], [1.0], [0.0], [0.0], [1.0], [1.0], [0.0], [1.0], [1.0], [0.0], [0.0], [0.0], [0.0], [0.0], [0.0], [0.0], [0.0], [0.0], [0.0], [1.0], [1.0], [0.0], [0.0], [0.0], [0.0], [1.0], [0.0], [1.0], [0.0], [0.0], [0.0], [0.0], [1.0], [0.0], [0.0], [0.0], [0.0], [1.0], [0.0], [1.0], [0.0], [0.0], [0.0], [0.0], [1.0], [1.0], [0.0], [1.0], [1.0], [0.0], [0.0], [0.0], [1.0], [1.0], [0.0], [0.0], [0.0], [0.0], [1.0], [1.0], [1.0], [1.0], [0.0], [0.0], [1.0], [0.0], [0.0], [1.0], [1.0], [1.0], [0.0], [1.0], [0.0], [0.0], [0.0], [0.0], [1.0], [1.0], [0.0], [0.0], [1.0], [1.0], [0.0], [1.0], [1.0], [0.0], [1.0], [1.0], [0.0], [0.0], [0.0], [1.0], [1.0], [0.0], [0.0], [0.0], [0.0]],
@@ -438,13 +438,13 @@ After running 100 shots (which is a very small number) on a quantum computer tha
 
 Qiskit and other SDKs usually convert this data into a neat histogram-like structure (note that SDKs like Qiskit use their own bit-ordering convention—often little-endian—when assembling bit strings from individual measurement keys):
 
-```
+```python
 {'111': 26, '000': 49, '010': 9, '101': 4, '100': 4, '001': 3, '011': 1, '110': 4}
 ```
 
 And we can visualize it like so:
 
-{width:70%}
+{width: 70%}
 ![Histogram of 100 shots from the three-qubit GHZ circuit](resources/Ch6_histogram.png)
 
 You can see that generally there is a clear-ish distribution that matches the theory. Most results are `000` or `111`. However, `000` is very close to the expected: 49 out of 100, or 49%, while `111` is only 26%. This bias toward `0` is typical on real hardware: excited qubits naturally decay back toward the ground state `0` over time (energy relaxation, which we'll revisit in Chapter 11), and readout errors also tend to skew outcomes toward `0`.
@@ -575,7 +575,7 @@ In the end the mapping is as follows:
 
 These swaps are expressed in form of `SWAP` gates. The router algorithm has to modify the circuit and insert those swap gates. It would look like this:
 
-```
+```python
 circuit.cx(QB0, QB2)
 circuit.cx(QB2, QB4)
 circuit.swap(QB2, QB4) # inserted swap
@@ -605,7 +605,7 @@ As discussed earlier, one of the trivial transpiler optimizations was removing t
 So, to preserve the two `H` gates in this circuit:
 
 
-```
+```python
 circuit.h(0)
 circuit.h(0)
 ```
@@ -614,7 +614,7 @@ circuit.h(0)
 
 We would need to put a barrier gate between them like so:
 
-```
+```python
 circuit.h(0)
 circuit.barrier(0)
 circuit.h(0)
@@ -646,7 +646,7 @@ In contrast to quantum `cx`, there is an actual `if`-like operation in quantum c
 
 In code it may look like this:
 
-```
+```python
 qr = QuantumRegister(2, "q")
 cr = ClassicalRegister(2, "c")
 qc = QuantumCircuit(qr, cr)
@@ -675,7 +675,7 @@ Any real-time feedback loop must complete its entire cycle well within this cohe
 
 1. Measurement (Readout): a microwave pulse is sent to the readout resonator coupled to the qubit. The reflected pulse is captured. This whole operation is not instantaneous.
 2. Signal Propagation: The faint analog signal travels from the chip up a chain of amplifiers and coaxial cables to the room-temperature control electronics. This can take 50-100 ns.
-3. Classical processing out: the analog signal is digitized. A classical processor must then execute the conditional logic. If this is a simple if (bit == 1) check like with `if_test` example from the previous section, then it's fast. But for more complex operations (especially ones relevant for correcting errors) the process takes longer. This logic must be deterministic and execute in nanoseconds.
+3. Classical processing out: the analog signal is digitized. A classical processor must then execute the conditional logic. If this is a simple `if (bit == 1)` check like with `if_test` example from the previous section, then it's fast. But for more complex operations (especially ones relevant for correcting errors) the process takes longer. This logic must be deterministic and execute in nanoseconds.
 4. Signal propagation in: the command for the next gate travels from the room-temperature electronics back down the control lines, through attenuators, to the target qubit. This again takes 50-100 ns.
 5. Gate Application: the microwave pulse for the quantum gate itself must be applied, taking another 10-50 ns.
 
@@ -710,24 +710,24 @@ Each gate will end up being one or more microwave pulses of precise shape(s). Th
 
 An example of a single pulse that may correspond to a realistic gate (e.g. Hadamard) would look like this in data form:
 
-```
+```json
 {
- wave_i: {
-  n_samples: 80,
-  full_width: 1.5,
-  center_offset: 0
- },
- wave_q: {
-  n_samples: 80,
-  full_width: 1.5,
-  center_offset: 0
- },
- scale_i: 0.088,
- scale_q: -0.005,
- phase: -1.571,
- modulation_frequency: 0,
- phase_increment: 0,
- duration: 40
+  "wave_i": {
+    "n_samples": 80,
+    "full_width": 1.5,
+    "center_offset": 0
+  },
+  "wave_q": {
+    "n_samples": 80,
+    "full_width": 1.5,
+    "center_offset": 0
+  },
+  "scale_i": 0.088,
+  "scale_q": -0.005,
+  "phase": -1.571,
+  "modulation_frequency": 0,
+  "phase_increment": 0,
+  "duration": 40
 }
 ```
 
@@ -740,16 +740,16 @@ Visualized, it may look like this:
 
 A two-qubit gate would inevitably involve sending a pulse to a coupler: the component connecting the two qubits. Here is an example of the pulse that corresponds to a two-qubit entangling gate such as `CZ` (the building block of `CNOT`):
 
-```
+```json
 {
- wave: {
-  n_samples: 96,
-  full_width: 0.843,
-  rise_time: 0.104,
-  center_offset: 0
- },
- scale: 0.09,
- duration: 48
+  "wave": {
+    "n_samples": 96,
+    "full_width": 0.843,
+    "rise_time": 0.104,
+    "center_offset": 0
+  },
+  "scale": 0.09,
+  "duration": 48
 }
 ```
 
@@ -782,7 +782,7 @@ This is another huge area of development. Control instruments have to evolve sig
 
 ## Chapter 10. Pulse-level control
 
-In the previous chapters, we've treated quantum gates as the fundamental building blocks of our programs. We've seen how a high-level quantum circuit is transpiled into an "ideal" circuit for a specific hardware topology, and then compiled into a time-ordered sequence of analog pulses. For most application developers, this level of abstraction is perfect. You write qc.cx(0, 1), and the compiler and control electronics conspire to execute the best-calibrated CNOT gate the machine has.
+In the previous chapters, we've treated quantum gates as the fundamental building blocks of our programs. We've seen how a high-level quantum circuit is transpiled into an "ideal" circuit for a specific hardware topology, and then compiled into a time-ordered sequence of analog pulses. For most application developers, this level of abstraction is perfect. You write `qc.cx(0, 1)`, and the compiler and control electronics conspire to execute the best-calibrated CNOT gate the machine has.
 
 But what if that compiled CNOT isn't good enough? What if you want to invent a new gate? Or what if your goal isn't to run an algorithm, but to measure the precise lifetime of your qubit?
 
@@ -817,7 +817,7 @@ So, what is a pulse in this context? As discussed earlier, we control a supercon
 
 Digital control electronics use a standard radio-frequency technique called IQ modulation. A "baseband" signal is generated, called I (In-phase) and Q (Quadrature). In a pulse-level programming environment, a "pulse" is ultimately defined as two arrays of numbers: the I samples and the Q samples.
 
-When you drop to the pulse level, you are no longer building a QuantumCircuit. Instead, you are building a sequence of pulses. In IQM's lingo it's called a `Schedule`. Think of a Schedule as a timeline or a music sequencer. You don't just say "do this, then that." You say "at time `t=0ns`, do pulse_A on channel_1" and "at time `t=30ns`, do pulse_B on channel_2."
+When you drop to the pulse level, you are no longer building a QuantumCircuit. Instead, you are building a sequence of pulses. In IQM's lingo it's called a `Schedule`. Think of a Schedule as a timeline or a music sequencer. You don't just say "do this, then that." You say "at time `t=0ns`, do `pulse_A` on `channel_1`" and "at time `t=30ns`, do `pulse_B` on `channel_2`."
 
 In other words, you get partial or complete control over the data on the pulse level — the data we have briefly discussed and visualized in the previous chapter. One suitable analogy is this: compiling C code into assembly, and then inspecting and manually editing the assembly code.
 
@@ -996,7 +996,7 @@ qc_transpiled = transpile(qc, backend)
 
 While Qiskit is dominant, the ecosystem is vibrant with powerful alternatives. Some notable tools include:
 
-Cirq: Developed by Google, Cirq is an open-source framework designed with the Noisy Intermediate-Scale Quantum (NISQ) era in mind. It places a strong emphasis on giving users fine-grained control over circuit construction and optimization to extract the maximum performance from today's noisy hardware. Some people find Cirq's structure and abstractions to be cleaner and simpler to understand compared to Qiskit.
+**Cirq**: Developed by Google, Cirq is an open-source framework designed with the Noisy Intermediate-Scale Quantum (NISQ) era in mind. It places a strong emphasis on giving users fine-grained control over circuit construction and optimization to extract the maximum performance from today's noisy hardware. Some people find Cirq's structure and abstractions to be cleaner and simpler to understand compared to Qiskit.
 
 ```python
 q0, q1 = cirq.LineQubit.range(2)
@@ -1047,7 +1047,7 @@ However, despite its widespread adoption, OpenQASM 2.0 (the most common version)
 
 Here is an example of OpenQASM code:
 
-```
+```qasm
 OPENQASM 3;
 include "stdgates.inc";
 
@@ -1087,7 +1087,7 @@ QIR is built on LLVM, which is already used by tons of classical programming lan
 
 QIR is not meant to be easily read by humans, but it is still somewhat human readable. Here is an example of a portion of QIR code:
 
-```
+```llvm
 define void @BellPair__body(%Qubit* %qb1, %Qubit* %qb2) {
 entry:
   call void @__quantum__qis__h(%Qubit* %qb1)
