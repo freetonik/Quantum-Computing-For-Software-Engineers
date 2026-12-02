@@ -1191,6 +1191,8 @@ So, would you like to join the exciting wild west world of a new computing parad
 
 {pagebreak}
 
+## Recommended resources
+
 Recommended educational resources and books about quantum computing and quantum physics:
 
 - Quantum Country. A free introduction to quantum computing and quantum mechanics (https://quantum.country/)
@@ -1199,7 +1201,7 @@ Recommended educational resources and books about quantum computing and quantum 
 - IQM Academy (https://www.iqmacademy.com/)
 - Basics of quantum programming with Pennylane (https://pennylane.ai/qml)
 
----
+## Acknowledgments
 
 This book was made possible thanks to a grant by Unitary Foundation (https://unitary.foundation/), a non-profit helping create a quantum technology ecosystem that benefits the most people. The cover image was created by Natalia Bass (https://tashabass.com/).
 
