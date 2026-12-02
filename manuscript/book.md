@@ -258,7 +258,7 @@ Companies building trapped ion quantum computers: IonQ, Quantinuum, Alpine Quant
 
 ### Neutral atoms
 
-Neutral-atom quantum computers use uncharged individual atoms—such as rubidium or ytterbium—held in place by focused laser beams called optical tweezers. Because the atoms have no electric charge, they don't repel each other like ions do, making it easier to arrange hundreds or even thousands of them in dense arrays. Lasers can also physically shuttle atoms around to bring any pair together for two-qubit gates, offering flexible, reconfigurable connectivity.
+Neutral-atom quantum computers use uncharged individual atoms (such as rubidium or ytterbium) held in place by focused laser beams called optical tweezers. Because the atoms have no electric charge, they don't repel each other like ions do, making it easier to arrange hundreds or even thousands of them in dense arrays. Lasers can also physically shuttle atoms around to bring any pair together for two-qubit gates, offering flexible, reconfigurable connectivity.
 
 The trade-offs are similar to trapped ions: long coherence times, relatively slow gates, and complex optical setups. Even so, neutral atoms have become one of the fastest-growing modalities in recent years.
 
@@ -436,7 +436,7 @@ After running 100 shots (which is a very small number) on a quantum computer tha
 'meas_3_1_0': [[1.0], [0.0], [1.0], [1.0], [0.0], [0.0], [1.0], [1.0], [1.0], [0.0], [1.0], [1.0], [0.0], [0.0], [0.0], [0.0], [0.0], [0.0], [0.0], [1.0], [0.0], [0.0], [0.0], [1.0], [0.0], [0.0], [0.0], [0.0], [1.0], [0.0], [1.0], [0.0], [0.0], [0.0], [0.0], [1.0], [1.0], [1.0], [0.0], [0.0], [1.0], [0.0], [1.0], [0.0], [0.0], [0.0], [0.0], [1.0], [1.0], [0.0], [1.0], [1.0], [0.0], [0.0], [0.0], [0.0], [1.0], [0.0], [0.0], [1.0], [0.0], [1.0], [1.0], [1.0], [1.0], [0.0], [0.0], [0.0], [0.0], [0.0], [1.0], [0.0], [0.0], [0.0], [0.0], [0.0], [0.0], [1.0], [0.0], [0.0], [1.0], [0.0], [0.0], [0.0], [1.0], [0.0], [0.0], [0.0], [0.0], [0.0], [0.0], [0.0], [0.0], [0.0], [1.0], [1.0], [0.0], [0.0], [1.0], [0.0]]}
 ```
 
-Qiskit and other SDKs usually convert this data into a neat histogram-like structure (note that SDKs like Qiskit use their own bit-ordering convention—often little-endian—when assembling bit strings from individual measurement keys):
+Qiskit and other SDKs usually convert this data into a neat histogram-like structure (note that SDKs like Qiskit use their own bit-ordering convention when assembling bit strings from individual measurement keys):
 
 ```python
 {'111': 26, '000': 49, '010': 9, '101': 4, '100': 4, '001': 3, '011': 1, '110': 4}
@@ -695,6 +695,12 @@ It is the opinion of many specialists in the industry that the correct technolog
 
 Another simple example of fast feedback is active reset: changing the state of the qubit to `0` by first measuring it, and applying the necessary pulse if the state is not `0` already.
 
+### Quantum error correction
+
+Mid-circuit measurements and fast feedback are not just nice-to-have features; they are the backbone of quantum error correction (QEC). Since you can't simply copy a qubit to make backups (quantum mechanics forbids cloning an arbitrary state), QEC spreads one "logical" qubit's information across many physical qubits. Extra helper qubits are repeatedly measured mid-circuit to check for hints of errors without collapsing the encoded state itself.
+
+A classical decoder running on an FPGA or fast classical hardware reads those measurement outcomes in real time, figures out what likely went wrong, and triggers corrective operations before noise accumulates. This is why fast feedback and tight classical integration are so critical to scaling quantum computers beyond noisy prototypes.
+
 {pagebreak}
 
 ## Chapter 9. Compilation to pulse representation
@@ -940,6 +946,8 @@ As you can imagine, this takes a long time. It's one of the heaviest things you 
 ## Chapter 12. Software ecosystems
 
 This chapter is an overview of existing, popular programming frameworks and libraries that allow us to define and manipulate quantum circuits, send them for execution, and retrieve and process the measurement results. The artificial syntax we've used before (e.g. code like `circuit.h(0)`) is a common structure among popular Python-based frameworks, as you are about to see.
+
+{pagebreak}
 
 ### SDKs and formats (Qiskit, Cirq, CUDA-Q, QASM, QIR, etc.)
 
@@ -1189,6 +1197,23 @@ I honestly struggle to convey the scale of things that need to be designed, impl
 I hope this short book has been interesting and useful to you. My primary goal was to give a wide enough overview of the land. When quantum companies hire software engineers, they rarely expect them to know much about quantum, understandably. By reading this book and, hopefully, reading some other resources online, you will have a big advantage.
 
 So, would you like to join the exciting wild west world of a new computing paradigm?
+
+{pagebreak}
+
+## Glossary
+
+- **Coherence time (`T_1`$, `T_2`$):** How long a qubit retains its quantum state before noise destroys it. `T_1`$ measures energy relaxation back to `0`; `T_2`$ measures loss of phase coherence.
+- **Fidelity:** A measure (typically a percentage) of how close a real hardware operation or state is to the ideal theoretical one.
+- **Logical vs. physical qubit:** A physical qubit is a single noisy hardware element. A logical qubit is either a qubit in an abstract circuit, or—in error correction—a more reliable qubit encoded across many physical qubits.
+- **MLIR:** Multi-Level Intermediate Representation; an extensible LLVM-based compiler framework used to combine classical, quantum, and pulse-level dialects in one program.
+- **NISQ:** Noisy Intermediate-Scale Quantum—the current era of quantum processors with dozens to hundreds of noisy, uncorrected qubits.
+- **QEC:** Quantum Error Correction; encoding logical qubits across many physical qubits and using mid-circuit measurements plus classical decoding to suppress errors.
+- **QIR:** Quantum Intermediate Representation; a hardware-agnostic intermediate format built on LLVM IR for representing quantum and classical logic together.
+- **QND (Quantum Non-Demolition) measurement:** A measurement that leaves the qubit in the observed state afterward, allowing subsequent operations or measurements on it.
+- **QPU:** Quantum Processing Unit—the quantum chip itself, analogous to a CPU or GPU.
+- **Routing:** Mapping abstract circuit qubits onto physical QPU qubits and inserting `SWAP` gates where direct hardware connections don't exist.
+- **Shots:** The number of times a quantum circuit is executed and measured to build up a statistical distribution of results.
+- **Transpilation:** Rewriting a quantum circuit into an equivalent circuit using a target QPU's native gate set and optimizations.
 
 {pagebreak}
 
