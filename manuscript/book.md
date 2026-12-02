@@ -938,7 +938,7 @@ This part is an overview of existing, popular programming frameworks and librari
 
 {pagebreak}
 
-### SDKs and formats (Qiskit, Cirq, CUDA, QASM, QIR, etc.)
+### SDKs and formats (Qiskit, Cirq, CUDA-Q, QASM, QIR, etc.)
 
 Just as you wouldn't program a classical computer by manually flipping transistors, you don't program a quantum computer by directly manipulating microwave pulses. The raw complexity of the underlying physics and hardware needs to be abstracted away. This is the role of quantum software development kits (SDKs) and standardized data formats. They provide a bridge between the theoretical world of quantum algorithms and the practical, noisy reality of quantum hardware. The primary goal of a quantum framework is to let researchers and developers focus on the logic of their quantum algorithms, not the peculiarities of a specific quantum chip. In practice, many of the popular packages allow you to define quantum circuits, manipulate them, and ultimately execute them on either a simulator or a real quantum processing unit (QPU).
 
