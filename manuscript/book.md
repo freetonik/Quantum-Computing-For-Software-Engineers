@@ -453,7 +453,7 @@ This circuit has a `CNOT` depth of 6. Each `CNOT` (i.e. `cx` gate) operation tak
 
 ![Circuit with improved CNOT depth](resources/Ch6_ghz_depth_6_improved.png)
 
-As mentioned earlier, GHZ is often used as a benchmark. For example, IBM had repeatedly published results of generating whole-processor multi-qubit entanglement. In 2021, their result featured generating whole-processor entanglement on 27- and 65-qubit quantum systems[^ibm_ghz]. In 2025, IBM reported a 120-qubit GHZ[^ibm_ghz_2]. In both cases, a lot of optimization heuristics were used, including a smarter placement of `CNOT` gates like described above.
+GHZ states are often used as a benchmark. In 2021, researchers using IBM processors reported a 27-qubit GHZ state with verified genuine multipartite entanglement and, separately, whole-device bipartite entanglement on a 65-qubit processor[^ibm_ghz]. In 2025, IBM researchers reported a 120-qubit GHZ state using optimized compilation, error detection and post-selection[^ibm_ghz_2]. These results illustrate the importance of both circuit design and the methods used to verify entanglement.
 
 ![IBM whole device entanglement. Credits: Jay GambettaJ, Director of IBM Research, LinkedIn.](resources/Ch6_ibm_ghz.jpeg)
 
