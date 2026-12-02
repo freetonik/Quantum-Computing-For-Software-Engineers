@@ -74,7 +74,7 @@ This is a "quantum computer" that is well calibrated and well programmed. Quantu
 
 Again, this is very remote and even metaphorical. But the idea of harnessing inherent randomness is important.
 
-(Arguably, this analogy works better for one specific type of quantum computer — quantum annealing — that isn't actually a universal type unlike superconducting systems. We will briefly discuss the differences in a latter chapter).
+(Arguably, this analogy works better for one specific type of quantum computer — quantum annealing — that isn't actually a universal type unlike gate-based systems. We will briefly discuss the differences in a latter chapter).
 
 {pagebreak}
 
@@ -84,7 +84,7 @@ Below is an artist's rendition of an exo-planet with the coolest name WASP-39 b 
 
 ![What exoplanet WASP-39 b could look like, based on current understanding. Credits: NASA, ESA, CSA, Joseph Olmsted (STScI)](resources/Ch2_exoplanet_wasp_39_b.jpg)
 
-They are located about 700 light years from Earth. That is 6.62 quadrillion kilometers. For comparison, Jupiter is roughly 40 light minutes away from Earth. So, yeah, WASP-39 b is very far. So far that we can only look at this artistic rendering because no optical telescope can photograph it in any meaningful level of detail. It'd look at best like a blurry bunch of pixels. However, if you search for scientific publications about this planet, or many other distant exo-planets for that matter, you will find some surprising depth of detail about the chemical composition of their atmospheres. On WASP 39 b NASA found sodium, potassium, carbon dioxide, carbon monoxide and other elements.
+They are located about 700 light years from Earth. That is 6.62 quadrillion kilometers. For comparison, Jupiter is roughly 40 light minutes away from Earth. So, yeah, WASP-39 b is very far. So far that we can only look at this artistic rendering because no optical telescope can photograph it in any meaningful level of detail. It'd look at best like a blurry bunch of pixels. However, if you search for scientific publications about this planet, or many other distant exo-planets for that matter, you will find some surprising depth of detail about the chemical composition of their atmospheres. On WASP 39 b NASA found sodium, potassium, carbon dioxide, carbon monoxide, and other elements and molecules.
 
 How?!
 
@@ -221,7 +221,7 @@ With superconductivity, our circuit is no longer just an analog of quantum mecha
 
 To perform quantum gates, we need to isolate just two energy levels—say, the ground state and the first excited state—and control transitions between them. But in a harmonic oscillator, applying energy that flips the qubit from `|0\rangle`$ to `|1\rangle`$ can just as easily excite it from `|1\rangle`$ to `|2\rangle`$, or beyond. That means our circuit isn't just a qubit—it's a “qutrit,” or worse. It's hard to address just two levels in a harmonic system. To solve this, we need to make the energy levels uneven—_anharmonic_.
 
-The breakthrough came with the Josephson junction: a thin insulating barrier between two superconductors. It behaves in a non-linear way, introducing exactly the anharmonicity we need. By adding a Josephson junction to the circuit we create a non-linear oscillator whose energy levels are no longer equally spaced.
+The breakthrough came with the Josephson junction: a thin insulating barrier between two superconductors. It behaves in a non-linear way, introducing exactly the anharmonicity we need. By replacing the linear inductor with a Josephson junction, we create a non-linear oscillator whose energy levels are no longer equally spaced.
 
 {width: 50%}
 ![Josephson junction: a thin insulating barrier between two superconductors](resources/Ch4_insulator.png)
@@ -534,7 +534,7 @@ QB0 ———— QB1
   —— QB2 ——
 ```
 
-Thankfully, there is a way around it: swap the state between qubits whenever needed. In other words, use one of the unused physical qubits to store a state. The following sequence of diagrams shows the steps involved. Physical qubits are denoted with `QB`, the corresponding mapped logical qubits are in brackets `()`, and `*` denotes the location of the currently discussed operation.
+Thankfully, there is a way around it: swap the states between adjacent qubits whenever needed. The following sequence of diagrams shows the steps involved. Physical qubits are denoted with `QB`, the corresponding mapped logical qubits are in brackets `()`, and `*` denotes the location of the currently discussed operation.
 
 Step 1: pick a connected pair to perform `cx(0,1)`:
 
@@ -556,40 +556,29 @@ QB1( ) — QB2(1)* — QB3( )
          QB4(2)*
 ```
 
-Step 3: Now we need to perform `cx(0,2)`, and those states currently reside in `QB0` and `QB4` which aren't connected. We keep `QB0` as is, but move the state out of `QB2` to `QB3`:
-
-```
-         QB0(0)
-          |
-QB1( ) — QB2( ) — QB3(1)*
-          |
-         QB4(2)
-```
-
-Step 4: then move the state of `QB4` into `QB2`; now we can perform `cx(0,2)`:
+Step 3: Now we need to perform `cx(0,2)`, and those states currently reside in `QB0` and `QB4` which aren't connected. We swap the states of `QB2` and `QB4` in-place, and now `QB0` and `QB2` are adjacent so we can perform `cx(0,2)`:
 
 ```
          QB0(0)*
           |
-QB1( ) — QB2(2)* — QB3(1)
+QB1( ) — QB2(2)* — QB3( )
           |
-         QB4( )
+         QB4(1)
 ```
 
 In the end the mapping is as follows:
 
 - logical `qubit 0` to physical `QB0` (started there and never moved)
-- logical `qubit 1` to physical `QB3` (started at `QB2` and moved to `QB3`)
-- logical `qubit 2` to physical `QB2` (started at `QB4` and moved to `QB2`)
+- logical `qubit 1` to physical `QB4` (started at `QB2` and swapped to `QB4`)
+- logical `qubit 2` to physical `QB2` (started at `QB4` and swapped to `QB2`)
 
-These temporary swaps are expressed in form of `SWAP` gates. The router algorithm has to modify the circuit and insert those swap gates. It would look like this:
+These swaps are expressed in form of `SWAP` gates. The router algorithm has to modify the circuit and insert those swap gates. It would look like this:
 
 ```
-circuit.cx(QB0,QB2)
-circuit.cx(QB2,QB4)
-circuit.swap(QB2,QB3) # inserted swap
-circuit.swap(QB4,QB2) # inserted swap
-circuit.cx(QB0,QB2)
+circuit.cx(QB0, QB2)
+circuit.cx(QB2, QB4)
+circuit.swap(QB2, QB4) # inserted swap
+circuit.cx(QB0, QB2)
 ```
 
 SWAPs are not free. They take some time, which is very limited. We only have a few hundred microseconds of coherence time at our disposal (with superconducting QCs), so every non-essential operation is basically wasted time. SWAPs are also not always perfect, so in general we want to minimize them.
@@ -625,7 +614,9 @@ circuit.h(0)
 We would need to put a barrier gate between them like so:
 
 ```
-circuit.barrier([0, 1])
+circuit.h(0)
+circuit.barrier(0)
+circuit.h(0)
 ```
 
 ![A barrier placed between two Hadamard gates](resources/Ch7_2_h_gates_barrier.png)
@@ -746,7 +737,7 @@ Visualized, it may look like this:
 {width: 40%}
 ![IQ pulse](resources/Ch9_iq_pulse.png)
 
-A two-qubit gate would inevitably involve sending a pulse to a coupler: the component connecting the two qubits. Here is an example of the pulse that corresponds to a `CNOT` gate:
+A two-qubit gate would inevitably involve sending a pulse to a coupler: the component connecting the two qubits. Here is an example of the pulse that corresponds to a two-qubit entangling gate such as `CZ` (the building block of `CNOT`):
 
 ```
 {
