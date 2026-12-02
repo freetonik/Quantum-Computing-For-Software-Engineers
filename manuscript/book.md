@@ -277,9 +277,10 @@ This is the most exotic approach today. You're now familiar with how fragile a s
 
 For a software engineer, this concept is mind-bending. Okay, that's not fair: this approach is mind-bending for anyone! The information (the qubit's state) isn't stored in one place, but in the relationship or topology of a larger structure. Computation isn't done with pulses, but by "braiding" these particles around each other in spacetime. The promise is a near-total elimination of the massive error-correction overhead that plagues other modalities.
 
-Sounds too good to be true? Well, yes. It's the least realistic modality as of today. The only major company that is actively pursuing this technology is Microsoft. In 2025 they have unveiled the Majorana 1[^majorana] chip, the world's first quantum processor powered by topological qubits.
+Sounds too good to be true? Well, yes. It's the least realistic modality as of today. The only major company that is actively pursuing this technology is Microsoft. In 2025, Microsoft unveiled Majorana 1[^majorana], describing it as a quantum processor based on topological qubits. However, the accompanying peer-reviewed paper did not by itself establish the topological nature of the measured states[^majorana_paper].
 
 [^majorana]: Microsoft’s Majorana 1 chip carves new path for quantum computing, https://news.microsoft.com/source/features/innovation/microsofts-majorana-1-chip-carves-new-path-for-quantum-computing/
+[^majorana_paper]: Interferometric single-shot parity measurement in InAs–Al hybrid devices, Nature 638, 651–655 (2025). https://www.nature.com/articles/s41586-024-08445-2
 
 ### Annealing
 
