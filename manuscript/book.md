@@ -1202,7 +1202,7 @@ So, would you like to join the exciting wild west world of a new computing parad
 
 ## Glossary
 
-- **Coherence time (`T_1`$, `T_2`$):** How long a qubit retains its quantum state before noise destroys it. `T_1`$ measures energy relaxation back to `0`; `T_2`$ measures loss of phase coherence.
+- **Coherence time:** How long a qubit retains its quantum state before noise destroys it. `T_1`$ measures energy relaxation back to `0`; `T_2`$ measures loss of phase coherence.
 - **Fidelity:** A measure (typically a percentage) of how close a real hardware operation or state is to the ideal theoretical one.
 - **Logical vs. physical qubit:** A physical qubit is a single noisy hardware element. A logical qubit is either a qubit in an abstract circuit, or—in error correction—a more reliable qubit encoded across many physical qubits.
 - **MLIR:** Multi-Level Intermediate Representation; an extensible LLVM-based compiler framework used to combine classical, quantum, and pulse-level dialects in one program.
