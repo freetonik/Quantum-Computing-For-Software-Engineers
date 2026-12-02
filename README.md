@@ -14,22 +14,28 @@ This book is aimed at software engineers who would like to learn more about the 
 
 ## Table of contents
 
-- Preface
-- **Part I. Groundwork**
+```
+Preface
+
+Part I. Groundwork
   1. Gaming die
   2. Quantum physics 101
   3. Qubits and quantum gates
   4. Crafting a qubit with superconductivity
   5. Other modalities
-- **Part II. Levels of abstraction of a superconducting quantum computer**
+
+Part II. Levels of abstraction of a superconducting quantum computer
   6. Quantum circuits
   7. Transpilation, routing, and optimization
   8. Mid-circuit measurement
   9. Compilation to pulse representation
   10. Pulse-level control
   11. Calibration
-- **Part III. Industry landscape**
+
+Part III. Industry landscape
   12. Software ecosystems
   13. Hybrid computation
   14. What's next
+
 - Glossary, recommended resources, and acknowledgments
+```
