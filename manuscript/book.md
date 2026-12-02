@@ -1021,7 +1021,7 @@ operation BellPair(qb1 : Qubit, qb2 : Qubit) : Unit
 }
 ```
 
-**PennyLane** is designed with a big of a higher level of abstraction in mind and is geared towards applications in machine learning. But one can still write direct gates using a familiar syntax:
+**PennyLane** is designed with a bit of a higher level of abstraction in mind and is geared towards applications in machine learning. But one can still write direct gates using a familiar syntax:
 
 ```python
 qml.Hadamard(wires=0)
