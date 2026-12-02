@@ -251,9 +251,17 @@ Below is a short overview of other modalities of quantum computing.
 
 Trapped-ion quantum computers use individual charged atoms (ions) as their physical qubits. Certain properties of the atoms are used to represent the state, and they happen to be stable and well-isolated from environmental noise (e.g., magnetic field fluctuations). Trapped-ion qubits can have very long coherence times (`T_2`$), measured in seconds and, under suitable experimental conditions, minutes or longer. Compared to superconducting quantum computers, trapped ions enjoy orders of magnitude longer coherence. However, the time it takes to perform any operation on qubits is longer as well. Operations are executed by directing precisely tuned lasers at individual ions.
 
-In press-releases or magazine articles about quantum computers people often make comparisons across different modalities without context. Companies try to push the strong aspects of their chosen technology while downplaying the weak aspects. So, you can sometimes see how trapped ions are described as being orders of magnitude more stable than superconducting quantum computers because of aforementioned coherence time. While technically true, it's not a good metric, because the slower operations compensate for the increased coherence. It's like saying a new CPU can perform 10x more operations, but each operation is 10x slower.
+In press-releases or magazine articles about quantum computers people often make comparisons across different modalities without context. Companies try to push the strong aspects of their chosen technology while downplaying the weak aspects. So, you can sometimes see how trapped ions are described as being orders of magnitude more stable than superconducting quantum computers because of aforementioned coherence time. While technically true, it's not a good metric, because the slower operations compensate for the increased coherence. It's like saying a laptop's battery lasts 10x longer, while its CPU runs 10x slower.
 
-Companies building trapped ion quantum computers: IonQ, Honeywell Quantum Solutions, Alpine Quantum Technologies.
+Companies building trapped ion quantum computers: IonQ, Quantinuum, Alpine Quantum Technologies.
+
+### Neutral atoms
+
+Neutral-atom quantum computers use uncharged individual atoms—such as rubidium or ytterbium—held in place by focused laser beams called optical tweezers. Because the atoms have no electric charge, they don't repel each other like ions do, making it easier to arrange hundreds or even thousands of them in dense arrays. Lasers can also physically shuttle atoms around to bring any pair together for two-qubit gates, offering flexible, reconfigurable connectivity.
+
+The trade-offs are similar to trapped ions: long coherence times, relatively slow gates, and complex optical setups. Even so, neutral atoms have become one of the fastest-growing modalities in recent years.
+
+Companies building neutral-atom quantum computers: QuEra, Pasqal, Atom Computing, Infleqtion.
 
 ### Photonic
 
@@ -261,15 +269,15 @@ Remember how I said that in the past I naively thought that quantum computers mu
 
 Unlike several other modalities, photonic QCs don't require extremely low temperatures to operate. They also open up the possibility of using long-established technologies like fiber optic cables to transfer quantum state across relatively large distances at the speed of light, and in a "native" format of the computer. Compare this to a superconducting quantum computer, where there isn't a natural, easy way to e.g. connect two systems and transfer quantum data; but IBM have been hinting at some sort of modular design in their roadmaps and presentations.
 
-Companies building photonic quantum computers: PsiQuantum, Xanadu Quantum Technologies, Quantum Circuits.
+Companies building photonic quantum computers: PsiQuantum, Xanadu Quantum Technologies, Quandela, ORCA Computing.
 
 ### Quantum Dots
 
-A quantum dot is a nanoscale semiconductor structure that exhibits optical properties. These structures are typically a few nanometers in size and can confine electrons in three dimensions, leading to discrete energy levels similar to those of atoms. With careful manipulation, they can be used as qubits.
+A quantum dot is a nanoscale semiconductor structure—typically a few nanometers in size—that can confine individual electrons in three dimensions, leading to discrete energy levels similar to those of atoms. With careful manipulation, an electron's spin state can be used as a qubit.
 
 Quantum dots can be manufactured using standard semiconductor fabrication processes, which potentially makes this technology very scalable compared to others. The electronics necessary for manipulating them, however, is still very complex and not easily miniaturized. Just like superconducting QCs, quantum dots are highly sensitive to external noise.
 
-Companies developing quantum dots quantum computers: Intel, Microsoft.
+Companies developing quantum-dot quantum computers: Intel, Diraq, Equal1.
 
 ### Topological qubits
 
