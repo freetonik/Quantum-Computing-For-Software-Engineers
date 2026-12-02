@@ -9,4 +9,5 @@ Quantum computing has always seemed a bit like science fiction. On one hand, the
 
 This book is aimed at software engineers who would like to learn more about the realities of the industry, and consider joining it. Get the ebook here:
 
-- Pay as you want: https://leanpub.com/quantum-computing-for-software-engineers
+- Pay as you want on Leanpub: https://leanpub.com/quantum-computing-for-software-engineers
+- Amazon (Kindle): https://www.amazon.com/Quantum-Computing-Software-Engineers-Davletkaliyev-ebook/dp/B0HRPR5ZWH
