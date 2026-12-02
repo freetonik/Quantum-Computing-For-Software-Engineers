@@ -427,7 +427,7 @@ After running 100 shots (which is a very small number) on a quantum computer tha
 'meas_3_1_0': [[1.0], [0.0], [1.0], [1.0], [0.0], [0.0], [1.0], [1.0], [1.0], [0.0], [1.0], [1.0], [0.0], [0.0], [0.0], [0.0], [0.0], [0.0], [0.0], [1.0], [0.0], [0.0], [0.0], [1.0], [0.0], [0.0], [0.0], [0.0], [1.0], [0.0], [1.0], [0.0], [0.0], [0.0], [0.0], [1.0], [1.0], [1.0], [0.0], [0.0], [1.0], [0.0], [1.0], [0.0], [0.0], [0.0], [0.0], [1.0], [1.0], [0.0], [1.0], [1.0], [0.0], [0.0], [0.0], [0.0], [1.0], [0.0], [0.0], [1.0], [0.0], [1.0], [1.0], [1.0], [1.0], [0.0], [0.0], [0.0], [0.0], [0.0], [1.0], [0.0], [0.0], [0.0], [0.0], [0.0], [0.0], [1.0], [0.0], [0.0], [1.0], [0.0], [0.0], [0.0], [1.0], [0.0], [0.0], [0.0], [0.0], [0.0], [0.0], [0.0], [0.0], [0.0], [1.0], [1.0], [0.0], [0.0], [1.0], [0.0]]}
 ```
 
-Qiskit and other SDKs usually convert this data into a neat histogram-like structure:
+Qiskit and other SDKs usually convert this data into a neat histogram-like structure (note that SDKs like Qiskit use their own bit-ordering convention—often little-endian—when assembling bit strings from individual measurement keys):
 
 ```
 {'111': 26, '000': 49, '010': 9, '101': 4, '100': 4, '001': 3, '011': 1, '110': 4}
@@ -438,9 +438,9 @@ And we can visualize it like so:
 {width:70%}
 ![](resources/Ch6_histogram.png)
 
-You can see that generally there is a clear-ish distribution that matches the theory. Most results are `000` or `111`. However, `000` is very close to the expected: 49 out of 100, or 49%, while `111` is only 26%. Somehow, the entanglement between qubits was better in those cases that led to the first qubit measuring as `0`.
+You can see that generally there is a clear-ish distribution that matches the theory. Most results are `000` or `111`. However, `000` is very close to the expected: 49 out of 100, or 49%, while `111` is only 26%. This bias toward `0` is typical on real hardware: excited qubits naturally decay back toward the ground state `0` over time (energy relaxation, which we'll revisit in Chapter 11), and readout errors also tend to skew outcomes toward `0`.
 
-There was one case of `011` and one case of `100`, meaning the first qubit was measured as `0` or `1`, but the two other qubits got the opposite values. These are arguably the worst cases, but fortunately it's only 5% in total.
+There was one case of `011` and four cases of `100`, meaning the first qubit was measured as `0` or `1`, but the two other qubits got the opposite values. These are arguably the worst cases, but fortunately it's only 5% in total.
 
 The cases where one of the two target qubits got entangled correctly are `001`, `010`, `110` and `101`. We can read this as semi-successful entanglement.
 
