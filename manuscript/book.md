@@ -465,7 +465,7 @@ This circuit has a `CNOT` depth of 6. Each `CNOT` (i.e. `cx` gate) operation tak
 
 GHZ states are often used as a benchmark. In 2021, researchers using IBM processors reported a 27-qubit GHZ state with verified genuine multipartite entanglement and, separately, whole-device bipartite entanglement on a 65-qubit processor[^ibm_ghz]. In 2025, IBM researchers reported a 120-qubit GHZ state using optimized compilation, error detection and post-selection[^ibm_ghz_2]. These results illustrate the importance of both circuit design and the methods used to verify entanglement.
 
-![IBM whole device entanglement. Credits: Jay GambettaJ, Director of IBM Research, LinkedIn.](resources/Ch6_ibm_ghz.jpeg)
+![IBM 120-qubit GHZ state layout. Credits: Jay Gambetta, Director of IBM Research, LinkedIn.](resources/Ch6_ibm_ghz.jpeg)
 
 [^ibm_ghz]: https://www.ibm.com/quantum/blog/whole-device-entanglement
 [^ibm_ghz_2]: https://arxiv.org/abs/2510.09520
