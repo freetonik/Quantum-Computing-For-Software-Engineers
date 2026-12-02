@@ -370,15 +370,7 @@ if (qubit_0 == 1):
 	flip(qubit_1)
 ```
 
-But this analogy is *very* bad. The `cx` gate is **not** "measure qubit 1 and if it is 1 then flip qubit 2". There is no measurement involved here! After `cx` gate is applied to the pair of qubits, the state of qubit 1 is tied to the state of qubit 0, but the state of qubit 0 is still undetermined. Now, according to the theoretical mathematical models, measuring those two qubits should always yield the same pairs: either both `0` or both `1`.
-
-So, instead of `if-then`, think of `cx` as:
-
-```
-entangle_inverse(qubit_0, qubit_1)
-```
-
-Where `entangle_inverse` is a unique function that makes the state of qubit 1 inversely dependent on the state of qubit 0.
+This analogy has an important limitation: the `cx` gate does not measure qubit 0 and then decide whether to flip qubit 1. It performs a coherent controlled operation, preserving superposition. In our example, qubit 0 starts in an equal superposition and qubit 1 starts in `0`. Applying `cx` entangles them: ideally, measuring both in the computational basis yields either `00` or `11`, each with 50% probability. A `cx` gate does not create entanglement for every possible input state.
 
 ### Shots
 
