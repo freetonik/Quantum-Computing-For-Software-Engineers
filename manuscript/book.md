@@ -157,7 +157,7 @@ Before we go into practical matters of building and operating a real quantum com
 
 In classical computing there is a clear and simple model of logical gates: `AND`, `OR`, `XOR`, etc. All programming languages support such operations, but the important part is that processors themselves support those operations. One can build those gates physically with electric circuits or even large-scale objects like dominoes[^dominoes].
 
-A very limited number of gates (called "basis gates") can be used to express all other gates, and the rest of computing. The entirety of math necessary to build any software from "Hello, World" to whole operating systems can be decomposed to a small number of logic gates. For example, an adder of two binary numbers can be constructed with two `XOR` gates, two `AND` gates and an `OR` gate.
+A very limited number of gates (called "basis gates") can be used to express all other gates, and the rest of computing. The entirety of math necessary to build any software from "Hello, World" to whole operating systems can be decomposed to a small number of logic gates. For example, a one-bit full adder, which adds two input bits and a carry-in bit, can be constructed with two `XOR` gates, two `AND` gates and an `OR` gate. Multiple full adders can be chained together to add multi-bit numbers.
 
 {width: 70%}
 ![Basic logic gates. Credits: gsnetwork.com](resources/Ch3_logic_gates.png)
