@@ -789,7 +789,7 @@ For this we need to access a lower level, a bit like a "systems programming" lay
 
 Between 2023 and 2025 I have been involved in the development and maintenance of IQM Pulla (**pul**se **l**eve**l** **a**ccess), so I'm going to use it as an example. It's open source and has very simple and clean model of various abstraction levels, and I'm most familiar with this product.
 
-Note that many quantum hardware vendors do not offer pulse-level access altogether, and some, like IBM, are starting to wind down the support for such feature set.
+Note that many quantum hardware vendors do not offer pulse-level access altogether, and some, like IBM, have dropped it from their main SDK (Qiskit 2.0 removed `qiskit.pulse` in 2025).
 
 ---
 
@@ -862,6 +862,8 @@ The corresponding experiment is usually called spectroscopy. The idea is to gene
 #### Single-qubit gate parameters (Rabi & Ramsey)
 
 The goal is to determine the pulse parameters to perform `NOT` gate (at least). The experiment is called Rabi Oscillation. The qubit first has to be put into the ground state `0`, therefore we must have completed the spectroscopy part first. From here, a drive pulse is applied with varying duration or amplitude. The probability of measuring `|1\rangle`$ is plotted against the varied parameter. The resulting plot shows a sinusoidal oscillation (a "Rabi oscillation"). Certain pairs of amplitude and duration are derived from the results and stored as part of the calibration data.
+
+Next comes a Ramsey experiment: the qubit is put into a superposition, left to wait for a varying delay, and then rotated back and measured. This fine-tunes the qubit's exact frequency and measures how quickly its phase coherence decays (the Ramsey coherence time, `T_2^*`$).
 
 #### Single-qubit pulses, two-qubit tuning, and more
 
@@ -968,7 +970,7 @@ A more comprehensive framework might also offer things like:
 
 When it comes to popularity and breadth, it's hard to overstate the influence of IBM's Qiskit. It is a comprehensive open-source framework that provides tools for almost every level of the quantum computing stack. Its rich set of features, extensive documentation, and active community have made it the de facto standard for many newcomers and researchers. The core `qiskit` package provides tools for circuit creation and transpilation. Separate packages extend the ecosystem: `qiskit-aer` provides high-performance simulators, while packages such as Qiskit Nature and Qiskit Optimization support particular application areas.
 
-Qiskit also used to include pulse-level access features, but in the newer versions IBM had started to wind down that part of the stack. One way to explain this move is to look at IBM's overall strategy and business model when it comes to quantum. Unlike many smaller companies in the industry, IBM does not sell their quantum computer hardware. You cannot simply purchase a machine and install it in your data center. So, ultimately, the scope of what you can do on their hardware is controlled by IBM, and it may not be in their best interest to allow everyone to have a very low-level access to this technology. But perhaps a more fair explanation is that IBM's ambitious roadmap targets high-level goals of functional error correction and fault-tolerant quantum computers. The company is already "in the future", where the notion of controlling individual pulses is as niche and unnecessary for 99.99% of cases as it is in classical computing of 21st century. Just like nobody expects to program voltages on the motherboard to do useful programming today, IBM and other major players don't expect users of their software libraries to deal with pulse level control and calibration.
+Qiskit also used to include pulse-level access features, but IBM deprecated them and removed `qiskit.pulse` altogether in Qiskit 2.0 (2025). One way to explain this move is to look at IBM's overall strategy and business model when it comes to quantum. Unlike many smaller companies in the industry, IBM does not sell their quantum computer hardware. You cannot simply purchase a machine and install it in your data center. So, ultimately, the scope of what you can do on their hardware is controlled by IBM, and it may not be in their best interest to allow everyone to have a very low-level access to this technology. But perhaps a more fair explanation is that IBM's ambitious roadmap targets high-level goals of functional error correction and fault-tolerant quantum computers. The company is already "in the future", where the notion of controlling individual pulses is as niche and unnecessary for 99.99% of cases as it is in classical computing of 21st century. Just like nobody expects to program voltages on the motherboard to do useful programming today, IBM and other major players don't expect users of their software libraries to deal with pulse level control and calibration.
 
 This makes sense, but the reality on the ground today is that the vast majority of algorithm researchers, scientists, software integrators and admins of quantum computing service providers demand low-level access of some sort. Sometimes they require simple read-only data access to the current state of the calibration and some quality metrics for particular gate implementations (which can be viewed as pulse-level access because those metrics are obtained directly from the concrete numerical parameters of gates, like waveforms, durations of pulses, or even voltages); in other cases, researchers need to define custom gate implementations or brand new gates on the fly, dynamically, and control the way the execution is done. A relatively thin slice of science can be done in this area while being restricted to pure quantum circuits only.
 
@@ -981,7 +983,7 @@ qc = QuantumCircuit(5)
 qc.h(0) # Hadamard gate on qubit 0
 
 for qb in range(1, 5):
-	qc.cx(0, qb)  # cx gates between qubit 0 and each other gate
+    qc.cx(0, qb)  # cx gates between qubit 0 and each other qubit
 
 qc.barrier()      # barrier gate on all qubits
 qc.measure_all()  # measurement operation on all qubits
@@ -1024,9 +1026,11 @@ operation BellPair(qb1 : Qubit, qb2 : Qubit) : Unit
 **PennyLane** is designed with a bit of a higher level of abstraction in mind and is geared towards applications in machine learning. But one can still write direct gates using a familiar syntax:
 
 ```python
-qml.Hadamard(wires=0)
-qml.CNOT(wires=[0, 1])
-return qml.probs(wires=[0, 1])
+@qml.qnode(dev)
+def circuit():
+    qml.Hadamard(wires=0)
+    qml.CNOT(wires=[0, 1])
+    return qml.probs(wires=[0, 1])
 ```
 
 **AWS Braket** is Amazon’s quantum computing cloud offering, which includes a python-based SDK for creating and submitting quantum programs. Braket acts like a proxy towards multiple vendors, so it's an abstraction that allows you to run the same algorithm on multiple different quantum computers without rewriting the code. Its Python implementation features nice chaining that is familiar to some software engineers:
@@ -1061,7 +1065,7 @@ c = measure q; // measure quantum register
 
 ### CUDA-Q
 
-Not all quantum programming is done in Python. As the field moves towards integrating quantum processors into high-performance computing (HPC) centers, the need for more performant classical languages becomes apparent. CUDA-Q is NVIDIA's answer to this challenge. It is a platform designed for building and running hybrid quantum-classical applications, allowing developers to integrate quantum kernels written in C++ or Fortran with large-scale classical computations running on GPUs. This approach is essential for applications where the classical processing part is a significant bottleneck.
+Not all quantum programming is done in Python. As the field moves towards integrating quantum processors into high-performance computing (HPC) centers, the need for more performant classical languages becomes apparent. CUDA-Q is NVIDIA's answer to this challenge. It is a platform designed for building and running hybrid quantum-classical applications, allowing developers to integrate quantum kernels written in C++ or Python with large-scale classical computations running on GPUs. This approach is essential for applications where the classical processing part is a significant bottleneck.
 
 ### QIR
 
