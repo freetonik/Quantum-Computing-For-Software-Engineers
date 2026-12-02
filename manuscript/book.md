@@ -329,14 +329,14 @@ circuit.m([0,1])
 
 The first line adds a Hadamard gate to qubit `0`. The second line adds a two-qubit CX gate to qubits `0` and `1`. The last line adds a measurement gate to qubits `0` and `1`. Tools like Qiskit can generate visualizations of circuits, and our example would look like so:
 
-![](resources/Ch6_simple_circuit.png)
+![Simple two-qubit quantum circuit with Hadamard, CX, and measurement gates](resources/Ch6_simple_circuit.png)
 
 The red square represents the Hadamard gate, and the blue structure connecting the two qubits represents the `cx` gate; in this notation, the smaller blue dot denotes the source qubit, and the bigger circle with a plus sign denotes the target qubit.
 
 The two grey boxes on the right are the measurements; the icons inside the boxes look like dial gauges.
 
 {width: 30%}
-![](resources/Ch6_dial_gauge.png)
+![Measurement gate icon resembling a dial gauge](resources/Ch6_dial_gauge.png)
 
 The vertical line separating the gates is called a barrier. We'll discuss it in more detail later while talking about optimization. Note that it was added automatically by Qiskit, and this is a pretty common behavior.
 
@@ -347,12 +347,12 @@ Usually, the assumption is that all qubits start in state `0`. The Hadamard gate
 We can visualize the qubit's initial state of `0` (ground state) as a Bloch sphere with the vector pointing to the North pole:
 
 {width: 25%}
-![](resources/Ch6_bloch_sphere_0.png)
+![Bloch sphere showing initial state 0](resources/Ch6_bloch_sphere_0.png)
 
 The Hadamard gate rotates the qubit so that it points onto the equator:
 
 {width: 25%}
-![](resources/Ch6_bloch_sphere_hadamard.png)
+![Bloch sphere after applying a Hadamard gate](resources/Ch6_bloch_sphere_hadamard.png)
 
 Remember, when the qubit is measured, its state can only be one of the two: either `0` or `1`, i.e. either north pole or south pole. The state after applying the Hadamard gate is not observable, it only exists as long as the qubit stays isolated from the universe inside a functioning quantum computer. Intuitively, having the arrow point to the equator means that upon observation the arrow has 50% chance of collapsing into `0` and 50% chance of collapsing into `1`. It is now perfectly between the two states, or in other words it's in a superposition. (note that 50%/50% split is not necessary to call this a superposition; any other probability split is also considered a superposition)
 
@@ -360,7 +360,7 @@ The Hadamard gate can be expressed as a 90º rotation around the Y-axis, followe
 
 The Hadamard gate applied twice should return the qubit into its initial state. This means that the state is not really lost after putting the qubit into a superposition, and the operation is truly reversible. But if the operation was only a 90º rotation around the Y-axis, then applying it again would put the state into the opposite value. The image below illustrates this.
 
-![](resources/Ch6_bloch_sphere_two_y_rotations.png)
+![Two consecutive 90° Y-axis rotations flip the qubit from 0 to 1](resources/Ch6_bloch_sphere_two_y_rotations.png)
 
 The Hadamard gate on the other hand always restores the initial state when applied twice, regardless of the initial position. Below is an illustration depicting the 4 steps:
 
@@ -369,7 +369,7 @@ The Hadamard gate on the other hand always restores the initial state when appli
 3. Rotate 90º around the Y-axis.
 4. Rotate 180º around the X-axis (return to the original state). At this point Hadamard is applied twice.
 
-![](resources/Ch6_bloch_sphere_two_h_gates.png)
+![Two consecutive Hadamard gates return the qubit to its initial state. Credits: bloch.kherb.io](resources/Ch6_bloch_sphere_two_h_gates.png)
 
 ### CX gate
 
@@ -410,7 +410,7 @@ circuit.cx(0, 2)
 circuit.m([0,1,2])
 ```
 
-![](resources/Ch6_3qb_circuit.png)
+![Three-qubit GHZ circuit](resources/Ch6_3qb_circuit.png)
 
 We put qubit `0` into a superposition by applying the Hadamard gate. Then apply the `cx` gate to pairs `0`-`1` and `0`-`2`. Essentially, we have entangled the qubits, and we expect the resulting measurements to always yield either `000` or `111`.
 
@@ -418,7 +418,7 @@ The measurement gate is a command for the instruments to read the state of given
 
 Note the measurement gates in the visualization above. They have vertical lines leading down somewhere. The image is actually cropped; the complete version looks like so:
 
-![](resources/Ch6_3qb_circuit_full.png)
+![Uncropped three-qubit GHZ circuit showing classical registers](resources/Ch6_3qb_circuit_full.png)
 
 Recall that these visualizations are done by Qiskit, a popular quantum SDK. Qiskit's interface is built around the idea of quantum and classical registers, which vaguely remind of CPU registers, as well as measurement keys to identify the qubits from which a particular measurement outcome was gathered. The full image shows that qubits `0`, `1` and `2` were measured into keys `meas_0`, `meas_1` and `meas_2` of a special classical register.
 
@@ -445,7 +445,7 @@ Qiskit and other SDKs usually convert this data into a neat histogram-like struc
 And we can visualize it like so:
 
 {width:70%}
-![](resources/Ch6_histogram.png)
+![Histogram of 100 shots from the three-qubit GHZ circuit](resources/Ch6_histogram.png)
 
 You can see that generally there is a clear-ish distribution that matches the theory. Most results are `000` or `111`. However, `000` is very close to the expected: 49 out of 100, or 49%, while `111` is only 26%. This bias toward `0` is typical on real hardware: excited qubits naturally decay back toward the ground state `0` over time (energy relaxation, which we'll revisit in Chapter 11), and readout errors also tend to skew outcomes toward `0`.
 
@@ -659,7 +659,7 @@ with qc.if_test((cr, 3)):
     qc.x(0)
 ```
 
-![](resources/Ch8_if_test.png)
+![Quantum circuit with mid-circuit measurement and a classically controlled X gate](resources/Ch8_if_test.png)
 
 There is one aspect that becomes more important for mid-circuit measurements: Quantum non-demolition (QND) measurement. If you read some introductory literature about quantum computing and the properties of collapsing wave functions, you'll see an example repeated all the time: after measuring a qubit, all subsequent measurements yield the same result, because the wave function had collapsed, and there is no uncertainty anymore. In theory this is correct, but in practice the process of measuring may be destructive. Yes, it would read and report the correctly observed value, but it does not necessarily guarantee that the qubit stays in that state afterwards. In my experience, as of 2024-2025, not all commercially available quantum computers guarantee QND by default. This often comes down to a specific implementation and calibration of a measurement operation.
 
