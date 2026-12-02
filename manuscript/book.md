@@ -35,7 +35,7 @@ Second, most quantum hardware companies focus on the number of qubits as a metri
 
 Third, a lot of current approaches are simply not scalable to the desired levels of practicality. Yes, 1000+ qubits from IBM sounds impressive, but true utility requires orders of magnitude more. Even if the fabrication process improves significantly, and it becomes possible to make 1 million qubit chip, it'll be practically impossible to engineer a cryostat large enough for the millions of cables required to connect the chip to a huge number of control electronic units.
 
-# Part 1. Groundwork
+# Part I. Groundwork
 
 In this part of the book we are going to learn the basics of quantum physics and quantum computing. And I mean *basics*, in a popular science way. This is not a replacement to even a first week of introductory university lectures! Luckily, there are enormous number of free resources available online and in libraries. Some recommendations are at the end of the book.
 
@@ -247,7 +247,7 @@ Superconducting quantum computers are the most popular approach nowadays in term
 
 Below is a short overview of other modalities of quantum computing.
 
-### Trapped Ions
+### Trapped ions
 
 Trapped-ion quantum computers use individual charged atoms (ions) as their physical qubits. Certain properties of the atoms are used to represent the state, and they happen to be stable and well-isolated from environmental noise (e.g., magnetic field fluctuations). Trapped-ion qubits can have very long coherence times (`T_2`$), measured in seconds and, under suitable experimental conditions, minutes or longer. Compared to superconducting quantum computers, trapped ions enjoy orders of magnitude longer coherence. However, the time it takes to perform any operation on qubits is longer as well. Operations are executed by directing precisely tuned lasers at individual ions.
 
@@ -271,7 +271,7 @@ Unlike several other modalities, photonic QCs don't require extremely low temper
 
 Companies building photonic quantum computers: PsiQuantum, Xanadu Quantum Technologies, Quandela, ORCA Computing.
 
-### Quantum Dots
+### Quantum dots
 
 A quantum dot is a nanoscale semiconductor structure—typically a few nanometers in size—that can confine individual electrons in three dimensions, leading to discrete energy levels similar to those of atoms. With careful manipulation, an electron's spin state can be used as a qubit.
 
@@ -304,7 +304,7 @@ It is unfortunate that in the eyes of media and pop science, quantum annealing c
 
 {pagebreak}
 
-# Part II. Levels of Abstraction of a Superconducting Quantum Computer
+# Part II. Levels of abstraction of a superconducting quantum computer
 
 This is the most important part of the book. We are going to traverse the full path from an abstract quantum algorithm, to code, then go through multiple transformations and compilation steps, all the way to "bare metal" of the control instruments and the quantum chip, then raise back up into tangible data. At each step, we will zoom in and explore little details and caveats.
 
@@ -314,7 +314,7 @@ This part is vaguely based on an illustration I had made for IQM Quantum Compute
 
 {pagebreak}
 
-## Chapter 6. Quantum Circuits
+## Chapter 6. Quantum circuits
 
 It all starts with the user having an idea. Just like with regular computers, the task often comes down to converting a mathematical description of an algorithm into actual code. Today most likely this means writing code in Python and using some popular quantum computing SDK (software development kit) like Qiskit (see Chapter 12 for more details on various SDKs and formats).
 
@@ -700,7 +700,7 @@ Another simple example of fast feedback is active reset: changing the state of t
 
 At this stage we have a circuit that is perfectly suited for the hardware at hand. All non-native gates are decomposed into equivalent native ones, logical qubits are mapped to physical qubits correctly, and `SWAP`s are introduced where needed. We are now ready to finally convert these mathematical operations into analog signals.
 
-Each gate will end up being one or more microwave pulses of precise shape(s). The calibration data dictates those shapes (more on calibration in chapter 11). We are not going to provide precise mathematical mappings from high-level concepts like `Hadamard` or `CNOT` into rotations and corresponding pulses; this alone is worthy of a book of its own. But by now you should have a conceptual idea along these lines:
+Each gate will end up being one or more microwave pulses of precise shape(s). The calibration data dictates those shapes (more on calibration in Chapter 11). We are not going to provide precise mathematical mappings from high-level concepts like `Hadamard` or `CNOT` into rotations and corresponding pulses; this alone is worthy of a book of its own. But by now you should have a conceptual idea along these lines:
 
 1. A qubit's state is not a physical arrow and a sphere, but its mathematical view can be represented with a Bloch sphere.
 2. A gate is an operation that changes the state, i.e. rotates the vector (arrow) in a precise manner; a gate may be a single rotation, or a series of rotations.
@@ -851,7 +851,7 @@ There are three big problems that make it impossible to avoid calibration today:
 
 So, once the chip is fabricated and characterized, we need to determine exact properties that will allow to generate correct pulses for different operations on different locations on the QPU. The steps performed are often referred to as "experiments". Calibration is not a single experiment but a "stack" of sequential procedures, where each step relies on the parameters found in the previous one. This process typically runs automatically, managed by a classical control system, and can take hours to complete for a large QPU. Some basic types of experiments relevant during initial calibration:
 
-#### Finding the qubits and resonators (Spectroscopy)
+#### Finding the qubits and resonators (spectroscopy)
 
 The goal is to locate the resonant frequencies of the readout resonator and the qubit. For a simple analogy, think of a wine glass. If you make a noise in a specific frequency, the glass will start vibrating. This means you have found the resonant frequency of the glass and can affect its state by making that sound. We want to find such frequencies for each qubit and each resonator.
 
@@ -872,7 +872,7 @@ Next we build up on the initial results and find next pieces of the puzzle, such
 - Single-qubit errors, i.e. properties of a special operation that compensates for occasional leakage from state `1` into higher states.
 - Two-qubit tuning for gates such as `CNOT` and `CZ`. This is often the most complex and time-consuming part, because the process involves multiple parameters.
 - Measurement. There may be multiple ways to measure the state of a qubit, and each one is considered an operation with its own set of calibrated values.
-- Active reset. One easy way to put a qubit into the ground state is to simply wait long enough — typically several times its relaxation time (`T_1`$) — so that any excited state decays back down to `0` on its own (recall the pulse visualization from chapter 9 — it included a 299000 nanosecond wait time at the start of each qubit and coupler). An active reset is a special operation that "actively" changes the state to `0` on demand by first measuring the state and then applying a pulse that flips it back to the ground state if needed. This is important because it's much faster than waiting: it dramatically speeds up running thousands of shots back-to-back, and also allows resetting and reusing qubits in the middle of a circuit. Understandably, active reset requires at least efficient measurement to be available.
+- Active reset. One easy way to put a qubit into the ground state is to simply wait long enough — typically several times its relaxation time (`T_1`$) — so that any excited state decays back down to `0` on its own (recall the pulse visualization from Chapter 9 — it included a 299000 nanosecond wait time at the start of each qubit and coupler). An active reset is a special operation that "actively" changes the state to `0` on demand by first measuring the state and then applying a pulse that flips it back to the ground state if needed. This is important because it's much faster than waiting: it dramatically speeds up running thousands of shots back-to-back, and also allows resetting and reusing qubits in the middle of a circuit. Understandably, active reset requires at least efficient measurement to be available.
 
 Normally, the process would also include measuring some values along the way, such as T1, the characteristic time over which a qubit in its excited state relaxes towards the ground state. Once initial calibration is complete, we end up with a data structure like this:
 
