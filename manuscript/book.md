@@ -458,7 +458,7 @@ As mentioned earlier, GHZ is often used as a benchmark. For example, IBM had rep
 ![IBM whole device entanglement. Credits: Jay GambettaJ, Director of IBM Research, LinkedIn.](resources/Ch6_ibm_ghz.jpeg)
 
 [^ibm_ghz]: https://www.ibm.com/quantum/blog/whole-device-entanglement
-[^ibm_ghz]: https://www.linkedin.com/posts/jay-gambetta-a274753a_the-preparation-of-ghz-states-is-a-common-activity-7302459921470550016-kjGR/
+[^ibm_ghz_2]: https://arxiv.org/abs/2510.09520
 
 {pagebreak}
 
