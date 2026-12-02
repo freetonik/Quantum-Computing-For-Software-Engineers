@@ -678,7 +678,7 @@ Any real-time feedback loop must complete its entire cycle well within this cohe
 4. Signal propagation in: the command for the next gate travels from the room-temperature electronics back down the control lines, through attenuators, to the target qubit. This again takes 50-100 ns.
 5. Gate Application: the microwave pulse for the quantum gate itself must be applied, taking another 10-50 ns.
 
-A typical "fast feedback" round-trip time for current superconducting systems might be on the order of hundreds of nanoseconds to microseconds. Best superconducting quantum computers can achieve hundreds of microseconds, and in some isolated (not yet practical) cases certain physical qubits have been demonstrated to stay "alive" for almost a millisecond[^msec].
+A typical "fast feedback" round-trip time for current superconducting systems might be on the order of hundreds of nanoseconds to microseconds. By comparison, superconducting qubits can have coherence times of hundreds of microseconds. In a research demonstration reported in 2025, a transmon qubit reached an echo coherence time of about one millisecond[^msec].
 
 [^msec]: New quantum record: Transmon qubit coherence reaches millisecond threshold. https://www.aalto.fi/en/news/new-quantum-record-transmon-qubit-coherence-reaches-millisecond-threshold
 
